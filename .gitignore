@@ -1,0 +1,9 @@
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.log
+.vscode/
+node_modules/
+dist/
+out/
