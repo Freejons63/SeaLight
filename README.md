@@ -26,3 +26,7 @@
 - change the file name to <i>main-image</i>
 - and add or overwrite the <i>main-image</i> in the folder (de.freejons.sealight.teamspeak) under (extension)
 - <i>update</i> or <i>Restart TeamSpeak</i>
+
+## Theme CSS
+
+The shared stylesheet [SeaLight.css](./SeaLight/de.freejons.sealight.teamspeak/SeaLight.css) is organized by interface area. Both ClanCrest variants import it and override only the sidebar background.

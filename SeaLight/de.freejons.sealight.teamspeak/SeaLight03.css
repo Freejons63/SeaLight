@@ -9,7 +9,7 @@
 .tsv-sidebar .tsv-body-background {
     background-image: url(main-image.png),
                       url(bg5.jpg) !important;
-    background-repeat: no-repeat!important;
+    background-repeat: no-repeat !important;
     background-position: 50% 96%, 25% 100% !important;
     background-size: 38%, cover !important;
   }
