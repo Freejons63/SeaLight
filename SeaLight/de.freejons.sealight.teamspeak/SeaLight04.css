@@ -1,0 +1,86 @@
+@import url(SeaLight.css);
+
+/* BACKGROUND COLOR - SeaLight DarkMode ClanCrest 03 */
+
+@property --sl-crest-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* EN: The top side is attached to .tsv-sidebar, so perspective and thickness are also set there. */
+/* DE: Die Oberseite hängt an .tsv-sidebar, daher Perspektive und Stärke auch dort. */
+.tsv-sidebar {
+  --sl-crest-thickness: 0.065;
+  perspective: 800px;
+}
+
+.tsv-sidebar .tsv-body-background {
+  position: relative;
+  perspective: 800px;
+  background-image: url(bg5.jpg) !important;
+  background-repeat: no-repeat !important;
+  background-position: 25% 100% !important;
+  background-size: cover !important;
+}
+
+/* EN: Common size and rotation for crest face, side edge, and top side */
+/* DE: Gemeinsame Größe und Drehung für Wappenfläche, Seitenkante und Oberseite */
+.tsv-sidebar .tsv-body-background::before,
+.tsv-sidebar .tsv-body-background::after,
+.tsv-sidebar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: 38%;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  animation: ts6-clancrest-turn 39s linear infinite !important;
+}
+
+/* EN: The image surface is mirrored on the back so that it remains readable. */
+/* DE: Die Bildfläche wird auf der Rückseite gespiegelt, damit sie lesbar bleibt. */
+.tsv-sidebar .tsv-body-background::after {
+  --sl-crest-face: sign(cos(var(--sl-crest-angle)));
+  /* Leicht gefärbte Platte: die Kante schließt so auch bei runden, transparenten Bildern an. */
+  box-sizing: border-box;
+  background-color: rgba(18, 37, 54, 0.55); /* Farbe/Deckkraft der Platte hier anpassen */
+  background-image: url(main-image.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  border: 1px solid rgba(225, 185, 94, 0.6);
+  border-top: none;
+  /* EN: The two 90° rotations allow a depth offset relative to the width. */
+  /* DE: Die beiden 90°-Drehungen erlauben einen Tiefenversatz relativ zur Breite. */
+  transform: translateX(-50%) rotateY(var(--sl-crest-angle))
+    rotateY(90deg) translateX(calc(-50% * var(--sl-crest-thickness) * var(--sl-crest-face)))
+    rotateY(-90deg) scaleX(var(--sl-crest-face));
+}
+
+/* EN: The golden edge is always on the side facing the viewer. */
+/* DE: Die goldene Kante sitzt jeweils an der dem Betrachter zugewandten Seite. */
+.tsv-sidebar .tsv-body-background::before {
+  background: linear-gradient(90deg, #62400e, #e1b95e 42%, #f4da91 55%, #62400e);
+  transform: translateX(-50%) rotateY(var(--sl-crest-angle))
+    translateX(calc(-50% * sign(sin(var(--sl-crest-angle)))))
+    rotateY(90deg) scaleX(var(--sl-crest-thickness));
+}
+
+/* EN: Golden top side: lies horizontally on the top edge of the plate. */
+/* DE: Goldene Oberseite: liegt waagerecht auf der oberen Kante der Platte. */
+.tsv-sidebar::after {
+  /* EN: Fine adjustment if there is a gap (+) or overhang (-) visible between the top side and the plate */
+  /* DE: Feinjustierung, falls zwischen Oberseite und Platte eine Lücke (+) oder Überstand (-) sichtbar ist */
+  --sl-crest-top-offset: -53px;
+  background: linear-gradient(90deg, #62400e, #e1b95e 30%, #f4da91 50%, #e1b95e 70%, #62400e);
+  transform: translateX(-50%) rotateY(var(--sl-crest-angle))
+    translateY(calc(-50% + var(--sl-crest-top-offset))) rotateX(90deg) scaleY(var(--sl-crest-thickness));
+}
+
+@keyframes ts6-clancrest-turn {
+  to {
+    --sl-crest-angle: 360deg;
+  }
+}

@@ -21,21 +21,27 @@
   "content": {
       "themes": [
           {
-              "name": "SeaLight DarkMode",
+              "name": "01 SeaLight DarkMode",
               "source": "SeaLight.css",
               "image": "SeaLight01.png",
               "apiVersion": 1
           },
           {
-              "name": "SeaLight DarkMode ClanCrest 01",
+              "name": "SeaLight ClanCrest 01",
               "source": "SeaLight02.css",
               "image": "SeaLight02.png",
               "apiVersion": 1
           },
           {
-              "name": "SeaLight DarkMode ClanCrest 02",
+              "name": "SeaLight ClanCrest 02",
               "source": "SeaLight03.css",
               "image": "SeaLight03.png",
+              "apiVersion": 1
+          },
+          {
+              "name": "SeaLight ClanCrest 03",
+              "source": "SeaLight04.css",
+              "image": "SeaLight04.png",
               "apiVersion": 1
           }
       ]
