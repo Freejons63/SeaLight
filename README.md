@@ -11,6 +11,9 @@
 <a href="https://github.com/Freejons63/SeaLight/tree/main#how-to-install">How to install </a>
 <h1>SeaLight DarkMode ClanCrest 02 (center)</h1>
 <img src="https://github.com/Freejons63/SeaLight/blob/main/SeaLight/de.freejons.sealight.teamspeak/SeaLight03.png" width="100%" height="100%">
+<a href="https://github.com/Freejons63/SeaLight/tree/main#how-to-install">How to install </a>
+<h1>SeaLight DarkMode ClanCrest 03 (animated)</h1>
+<img src="https://github.com/Freejons63/SeaLight/blob/main/SeaLight/de.freejons.sealight.teamspeak/SeaLight04.png" width="100%" height="100%">
  </div><hr>
   <div align="center"><h1>How to install</h1></div>
 
